@@ -48,18 +48,24 @@ Rehabilitation feasibility must be screened, and replacement does **not** elimin
 
 The baseline illustrative hazard model is:
 
-\[
+$$
 \lambda_{i,t}=\lambda_{ref}\left(\frac{L_i}{600}\right)M_iC_i\exp\left[k\max(A_{i,t}-15,0)\right]
-\]
+$$
 
-where `L` is segment length in feet, `M` is a material multiplier, `C` is a corrosion multiplier, `A` is asset age, and `k` is an age coefficient. The starting reference intensity is **0.0045 failures/year per 600-foot segment**, with `k = 0.026` after age 15. All coefficients are **assumed, not empirically calibrated**.
+where: 
+- `L` is segment length in feet 
+- `M` is a material multiplier 
+- `C` is a corrosion multiplier 
+- `A` is asset age 
+- `k` is an age coefficient 
+- The starting reference intensity is **0.0045 failures/year per 600-foot segment**, with `k = 0.026` after age 15. All coefficients are **assumed, not empirically calibrated**
 
 Annual failure counts are drawn from a Poisson distribution:
 
-\[
+$$
 N_{i,t}\sim\operatorname{Poisson}(\lambda_{i,t}),\qquad
 P(N_{i,t}\geq1)=1-e^{-\lambda_{i,t}}
-\]
+$$
 
 The intensity is an expected event count, not itself a probability. Multiple failures per year are possible. The baseline assumes independence between segments and years, followed by a shared storm/surge stress test.
 
